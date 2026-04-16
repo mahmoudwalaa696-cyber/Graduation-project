@@ -251,29 +251,65 @@ const AllProducts = () => {
 
   <div className="absolute right-3 top-1/2 -translate-y-1/2 flex flex-col gap-3 opacity-0 translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition duration-300">
 
-    <FaHeart
-      onClick={(e) => {
-        e.stopPropagation();
-        dispatch(Favorites(product));
-      }}
-      className={`cursor-pointer text-xl transition ${
-        isFav
-          ? "text-red-500"
-          : "text-gray-400 dark:text-gray-400 hover:text-red-500"
-      }`}
-    />
+        <FaHeart
+                       onClick={(e) => {
+                         e.stopPropagation();
+   
+                         const isExist = favItems.find(
+                           (item) => item.id === product.id,
+                         );
+   
+                         dispatch(Favorites(product));
+   
+                         Swal.fire({
+                           title: isExist ? "Removed!" : "Added!",
+                           text: isExist
+                             ? "The product has been removed from favorites 💔"
+                             : "The product has been added to favorites ❤️",
+                           icon: isExist ? "info" : "success",
+                           background: "#1f2937",
+                           color: "#fff",
+                           confirmButtonColor: isExist ? "#ef4444" : "#3b82f6",
+                           timer: 1500,
+                           showConfirmButton: false,
+                           toast: true,
+                           position: "bottom-end",
+                         });
+                       }}
+                       className={`cursor-pointer transition text-xl ${
+                         isFav ? "text-red-500" : "text-gray-400 dark:text-gray-400"
+                       }`}
+                     />
 
-    <FaShoppingCart
-      onClick={(e) => {
-        e.stopPropagation();
-        dispatch(addToCart(product));
-      }}
-      className={`cursor-pointer text-xl transition ${
-        isInCart
-          ? "text-[#4db5ff]"
-          : "text-gray-400 dark:text-gray-400 hover:text-[#4db5ff]"
-      }`}
-    />
+     <FaShoppingCart
+                        onClick={(e) => {
+                          e.stopPropagation();
+    
+                          const isExist = cartItems.find(
+                            (item) => item.id === product.id,
+                          );
+    
+                          dispatch(addToCart(product));
+    
+                          Swal.fire({
+                            title: isExist ? "Already in cart" : "Added to cart",
+                            text: isExist
+                              ? "The product is already in your cart 🛒"
+                              : "Product added successfully 🛒",
+                            icon: isExist ? "warning" : "success",
+                            background: "#1f2937" ,
+                            color: "#fff",
+                            confirmButtonColor: "#4db5ff",
+                            timer: 1500,
+                            showConfirmButton: false,
+                            toast: true,
+                            position: "bottom-end",
+                          });
+                        }}
+                        className={`cursor-pointer transition text-xl ${
+                          isInCart ? "text-[#4db5ff]" : "text-gray-400 dark:text-gray-400"
+                        }`}
+                      />
 
   </div>
 
