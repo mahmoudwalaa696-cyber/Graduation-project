@@ -194,6 +194,7 @@ onChange={(e) => dispatch(setSearchQuery(e.target.value))}  className="h-10 px-5
 
     {userInfo ? (
       <>
+      
      {/* logout */}
         <button
           onClick={handleLogout}
@@ -211,14 +212,7 @@ onChange={(e) => dispatch(setSearchQuery(e.target.value))}  className="h-10 px-5
       </>
     ) : (
       <>
-        {/* Login */}
-        <Link
-          to="/login"
-          className="hover:bg-[#2f3e75] h-10 flex items-center rounded-md px-2"
-        >
-          <FaSignInAlt className="text-2xl" />
-        </Link>
-
+       
         {/* Register */}
         <Link
           to="/sign"
