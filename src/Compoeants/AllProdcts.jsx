@@ -11,6 +11,8 @@ import { Favorites } from "../Redux/FavoriteSlice";
 import { addToCart } from "../Redux/CartSlice";
 import { FaStar, FaStarHalfAlt, FaRegStar } from "react-icons/fa";
 import { MoonLoader } from "react-spinners";
+import About from "./About";
+import Features from "./Features";
 const AllProducts = () => {
   const dispatch = useDispatch();
 
@@ -186,6 +188,7 @@ const AllProducts = () => {
   </div>
 )}
 
+ <About/>
     {/* PRODUCTS */}
     <div className="container mx-auto py-3 px-8 pb-5">
 
@@ -344,6 +347,9 @@ const AllProducts = () => {
         );
       })}
     </div>
+
+<Features/>
+   
   </div>
 );
 };
