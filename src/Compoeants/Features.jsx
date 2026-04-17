@@ -6,7 +6,7 @@ const Features = () => {
   return (
     <div>
           {/* FEATURES */}
-        <div className="grid md:grid-cols-3 gap-6 m-16 ">
+        <div className="grid md:grid-cols-3 gap-6 mt-16 pb-16 ">
 
           {/* CARD 1 */}
           <div className="bg-white dark:bg-[#1e293b] p-6 rounded-xl border border-gray-200 dark:border-gray-600 hover:border-[#4db5ff] hover:shadow-xl transition text-center">
